@@ -6,9 +6,10 @@ import { z } from "zod";
 import {ChatOpenAI} from "@langchain/openai";
 import {createAgent} from "langchain";
 import {TavilySearch} from "@langchain/tavily";
-import "dotenv/config";
+import dotenv from "dotenv";
 
 // 加载环境变量
+dotenv.config({ override: true });
 let tavilyKey=process.env.TAVILY_API_KEY
 // console.log(tavilyKey)
 // 2. 初始化 Tavily 搜索工具
@@ -34,7 +35,7 @@ let agent = createAgent({
 
 // 3. 初始化消息列表
 const messages = [
-    new HumanMessage("2026年世界杯的主办国是哪个国家？"),
+    new HumanMessage("请帮我查询2024年诺贝尔物理学奖得主是谁？"),
 ];
 
 let resp =await agent.invoke({messages:messages})
@@ -42,4 +43,4 @@ let resp =await agent.invoke({messages:messages})
 console.log(resp)
 
 
-//运行方式：  node --env-file=../.env .\agent_tool_tavily.js
+//运行方式：  node --env-file=../.env .\06_agent_tool_tavily.js
