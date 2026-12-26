@@ -8,10 +8,7 @@ const model = await initChatModel(
     "gemma4:12b", {
         modelProvider: "ollama",
         apiKey: "ollama",
-
-        configuration: {
-            baseURL: "http://localhost:11434/v1"
-        }
+        baseUrl:process.env.OLLAMA_HOST //注意，initChatModel使用的是没有/v1的网址，只有ChatOpenAI使用/v1的网址
     });
 
 // let model = new ChatOpenAI({

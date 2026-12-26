@@ -4,7 +4,7 @@ const llm = new ChatOpenAI({
     model:"lfm3:1.7b",
     apiKey:"ollama",
     configuration:{
-        baseURL:"http://localhost:11434/v1"
+        baseURL:process.env.OLLAMA_HOST_OPENAI
     },
     extraBody:{type:"disabled"} //注意，python中的extra_body对应js的extraBody
 })

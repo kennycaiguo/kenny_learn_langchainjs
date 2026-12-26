@@ -12,7 +12,7 @@ const llm = new ChatOpenAI({
     model:"qwen3.5:9b",
     apiKey:"ollama",
     configuration:{
-        baseURL:"http://localhost:11434/v1"
+        baseURL:process.env.OLLAMA_HOST_OPENAI
     }
 })
 

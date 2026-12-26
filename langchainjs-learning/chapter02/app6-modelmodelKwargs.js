@@ -7,7 +7,7 @@ let llm = new ChatOpenAI({
     // model:"bzwear/gemma-prism:v2-q4",
     apiKey:"ollama",
     configuration:{
-        baseURL:"http://localhost:11434/v1"
+        baseURL:process.env.OLLAMA_HOST_OPENAI
     },
     modelKwargs: {
         // 直接传入符合 OpenAI API 规范的 tools 数组

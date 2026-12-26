@@ -4,14 +4,12 @@ import {ChatOpenAI} from "@langchain/openai";
 
 //注意，在langchainjs中结构化输出需要使用z.object()来创建schema，一下小模型比如lmf3:1.7b和bzwear/gemma-prism:v2-q4
 //不支持或者做的非常不好，千问大模型和gemma是ok的
+let url = process.env.OLLAMA_HOST_OPENAI
 const model = await initChatModel(
     "gemma4:12b", {
         modelProvider: "ollama",
         apiKey: "ollama",
-
-        configuration: {
-            baseURL: "http://localhost:11434/v1"
-        }
+        baseUrl:process.env.OLLAMA_HOST //initChatModel不需要/v1
     });
 
 // let model = new ChatOpenAI({
@@ -19,7 +17,7 @@ const model = await initChatModel(
 //     model:"qwen3.5:9b",
 //     apiKey:"ollama",
 //     configuration:{
-//         baseURL:"http://localhost:11434/v1"
+//         baseURL:url
 //     }
 //
 // })

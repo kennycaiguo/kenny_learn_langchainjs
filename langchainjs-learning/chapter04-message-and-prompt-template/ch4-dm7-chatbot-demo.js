@@ -16,7 +16,7 @@ const model = new ChatOpenAI({
     model:"bzwear/gemma-prism:v2-q4",
     apiKey:"ollama",
     configuration:{
-        baseURL:"http://localhost:11434/v1"
+        baseURL:process.env.OLLAMA_HOST_OPENAI
     }
 })
 

@@ -21,7 +21,7 @@ let model = new ChatOpenAI({
     model:"gemma4:12b",
     apiKey:"ollama",
     configuration:{
-        baseURL:"http://localhost:11434/v1"
+        baseURL:process.env.OLLAMA_HOST_OPENAI
     }
 })
 
